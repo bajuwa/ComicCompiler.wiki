@@ -1,4 +1,3 @@
-# ComicCompiler
 A small collection of programs that allows you to download and stich webtoons or online comics automatically without cutting through text or speech bubbles. Each program is optional and works independantly of the others, but the most unique and recommended on is [ComCom](#comcom-python-version) which performs the stitching.
 
 ## Main Programs
