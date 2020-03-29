@@ -145,3 +145,18 @@ Controls how much text is output to the console while the script is running. Mod
 **Shorthand:** -im6, -im7
 **Default:** Version 7  
 This flag will allow you to specify a specific version of ImageMagick to use when running **comcom**. By default it uses Version 7 (`-im7`) as that's the most recent version available at the time I write this.  Version 6 is also supported via the `-im6` flag.
+
+### Confirm Exit
+**Shorthand:** -x    
+**Default:** unset      
+If set, when the program finishes compiling it will prompt you to press enter before terminating itself. This can be useful if you've triggered comcom through other means and don't want the pop up terminal to close immediately after it's done.
+
+### Clean Output Directory 
+**Longhand:** --clean    
+**Default:** unset      
+If set, before the new pages are compiled the program will delete the configured output directory.  This is good if you're reattempting a comcom command and don't want to mix the new pages with the old.
+
+### Open On Complete
+**Longhand:** --open    
+**Default:** unset      
+If set, after the new pages are compiled the program will open the directory it was working in via windows explorer.

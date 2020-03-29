@@ -136,3 +136,18 @@ If the images aren't always the exact same colour but are often within a range o
 **Default:** 0  
 Controls how much text is output to the console while the script is running. Mode 0 only reports the bare minimum of which image range was compiled into which page file.  Mode 1 (aka debug) reports additional info that describes which broad 'decisions' were made during the scripts execution. Mode 2 (aka verbose) will report everything in debug mode as well as specific data values that lead to the script decisions.   
 **Example:** `comcom -l 1` is equivalent to `comcom --debug` and `comcom -l 2` is equivalent to `comcom --verbose`
+
+### Confirm Exit
+**Shorthand:** -x    
+**Default:** unset      
+If set, when the program finishes compiling it will prompt you to press enter before terminating itself. This can be useful if you've triggered comcom through other means and don't want the pop up terminal to close immediately after it's done.
+
+### Clean Output Directory 
+**Longhand:** --clean    
+**Default:** unset      
+If set, before the new pages are compiled the program will delete the configured output directory.  This is good if you're reattempting a comcom command and don't want to mix the new pages with the old.
+
+### Open On Complete
+**Longhand:** --open    
+**Default:** unset      
+If set, after the new pages are compiled the program will open the directory it was working in via windows explorer.
