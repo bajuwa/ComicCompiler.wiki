@@ -1,5 +1,6 @@
 ## Installation
-1. Install [Python 3.7 or later](https://www.python.org/downloads/)
+1. Install [Python 3.7.x](https://www.python.org/downloads/)
+     1. If you have another version of Python 3 available you can try that, but no guarantees all commands/dependencies will be compatible.
 2. Install [ImageMagick (Version 7)](https://imagemagick.org/script/download.php)
      1. When installing, an option to 'add to path' should already be selected for you. This is required so don't uncheck it!
 3. Download the **comcom.py** file to the location you will most likely be using it from, or to a location that's easy to access via command line.
