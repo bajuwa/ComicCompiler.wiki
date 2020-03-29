@@ -2,14 +2,14 @@
 1. Install [Python 3.7 or later](https://www.python.org/downloads/)
 2. Install [ImageMagick (Version 7)](https://imagemagick.org/script/download.php)
      1. When installing, an option to 'add to path' should already be selected for you. This is required so don't uncheck it!
-3. Download the **comcom.py** file to any location you want, but make sure to add that location to your PATH
+3. Download the **comcom.py** file to the location you will most likely be using it from, or to a location that's easy to access via command line.
   
 ## Tutorial 
 #### Running ComCom
 1. To get started, make sure all your image files are in a single folder on your computer.
       1. For this example, we'll assume your images are all named something like `image001.jpg`.  If this isn't the case, see the [Common Problems](#common-problems) section.
 2. Open up that folder in your command line.
-3. Run the main `python comcom.py` command (no additional arguments necessary)
+3. Run the main `python C:/path/to/comcom.py` command (no additional arguments necessary)
 4. At this point, you'll see information printed to your screen.  If all goes well you should see something like `Starting compilation...`.
 5. Once the script is done, it will say something like `Compilation Complete` and will stop.  You can then open up the new `./Compiled/` folder in your current directory and see the pages that were generated.
       1. If the pages don't look as you want them, then you'll have to add arguments to adjust the behaviour.  Below in are some common examples, but you can see a complete list in the [Command Line Arguments](#command-line-arguments) section.
