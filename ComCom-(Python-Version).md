@@ -3,7 +3,7 @@
 2. Install [ImageMagick (Version 7)](https://imagemagick.org/script/download.php)
      1. When installing, an option to 'add to path' should already be selected for you. This is required so don't uncheck it!
 3. Download the **comcom.py** file to the location you will most likely be using it from, or to a location that's easy to access via command line.
-     1. For convenience, you may want to consider adding an alias or some other form of 'shortcut' such as: `alias compy='python C:/repo/ComicCompiler/comcom.py'`
+     1. [Optional] If you plan to use the command line version often, you may want to consider adding an alias or some other form of 'shortcut' such as: `alias compy='python C:/repo/ComicCompiler/comcom.py'`
   
 ## Tutorial 
 #### Running ComCom
