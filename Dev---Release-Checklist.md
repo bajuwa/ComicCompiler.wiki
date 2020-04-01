@@ -10,15 +10,15 @@
     a. In terminal from ComicCompiler directory, run: `pyinstaller -y -F -w --add-data "comicom";"comicom/" -n comgui.exe "comgui-launcher.py"`
 0. Merge to master    
 0. Tag master as the new version    
-0. Verify all documentation is still accurate    
-    a. Installation steps    
-    b. Command line arguments    
-    c. FAQ / Tutorials    
 0. Recompile and push the PyPI dist    
     a. Commands to run from main ComicCompiler directory    
         i. `python setup.py sdist bdist_wheel`    
         ii. `python -m twine upload dist/*`    
-    b. PyPI : https://pypi.org/project/comicom/ 
+    b. PyPI : https://pypi.org/project/comicom/     
     c. Guide : https://packaging.python.org/tutorials/packaging-projects/    
     d. Note: Need to do this from terminal and not windows gitbash due to bug in twine and/or pypi    
+0. Verify all documentation is still accurate    
+    a. Installation steps    
+    b. Command line arguments    
+    c. FAQ / Tutorials    
 0. [Optional] Create a new minor version branch    
