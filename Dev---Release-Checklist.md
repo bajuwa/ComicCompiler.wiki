@@ -18,7 +18,7 @@
     a. Commands to run from main ComicCompiler directory    
         i. `python setup.py sdist bdist_wheel`    
         ii. `python -m twine upload dist/*`    
-    b. PyPI : https://pypi.org/manage/project/comic-compiler/release/    
+    b. PyPI : https://pypi.org/project/comicom/ 
     c. Guide : https://packaging.python.org/tutorials/packaging-projects/    
     d. Note: Need to do this from terminal and not windows gitbash due to bug in twine and/or pypi    
 0. [Optional] Create a new minor version branch    
