@@ -1,19 +1,22 @@
 ## Installation
+Regardless of what version you're using (exe or command line) you will need to install [ImageMagick (Version 7)](https://imagemagick.org/script/download.php).  It's a simple installation, just click 'next' through and accept all defaults.
+
+#### ComGUI.exe
+1. Download the `comgui.exe`, put it anywhere you want, and double click to open.
+
+#### Command Line
 1. Install [Python 3.7.x](https://www.python.org/downloads/)
      1. If you have another version of Python 3 available you can try that, but no guarantees all commands/dependencies will be compatible.
-2. Install [ImageMagick (Version 7)](https://imagemagick.org/script/download.php)
-     1. When installing, an option to 'add to path' should already be selected for you. This is required so don't uncheck it!
-3. Download the **comcom.py** file to the location you will most likely be using it from, or to a location that's easy to access via command line.
-     1. [Optional] If you plan to use the command line version often, you may want to consider adding an alias or some other form of 'shortcut' such as: `alias compy='python C:/repo/ComicCompiler/comcom.py'`
+1. In a command line terminal (any is fine), run `pip install comicom`    
   
 ## Tutorial 
 #### Running ComCom
 1. To get started, make sure all your image files are in a single folder on your computer.
       1. For this example, we'll assume your images are all named something like `image001.jpg`.  If this isn't the case, see the [Common Problems](#common-problems) section.
-2. Open up that folder in your command line.
-3. Run the main `python C:/path/to/comcom.py` command (no additional arguments necessary)
+2. Open `comgui.exe`
+3. Into the given textbox, add your command line arguments for your given input directory: `-id C:/path/to/my/files/` and press the 'run' button
 4. At this point, you'll see information printed to your screen.  If all goes well you should see something like `Starting compilation...`.
-5. Once the script is done, it will say something like `Compilation Complete` and will stop.  You can then open up the new `./Compiled/` folder in your current directory and see the pages that were generated.
+5. Once the script is done, it will say something like `Compilation Complete` and will stop.  You can then open up the new `./Compiled/` folder in your given directory and see the pages that were generated.
       1. If the pages don't look as you want them, then you'll have to add arguments to adjust the behaviour.  Below in are some common examples, but you can see a complete list in the [Command Line Arguments](#command-line-arguments) section.
 
 #### Common Problems       
