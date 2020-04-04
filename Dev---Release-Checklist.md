@@ -7,8 +7,8 @@
     a. setup.py (for pypi)
 0. Generate new comgui.exe file    
     a. Requires auto-py-to-exe : https://pypi.org/project/auto-py-to-exe/    
-    a. In terminal from ComicCompiler directory, run: `pyinstaller -y -F -w --add-data "comiccompiler";"comiccompiler/" -n comgui.exe "comgui-launcher.py"`
-    a. Test that the output `dist/comgui.exe` can run and then move it to the base repo directory, overriding the old one
+    b. In terminal from ComicCompiler directory, run: `pyinstaller -y -F -w --add-data "comiccompiler";"comiccompiler/" -n comgui.exe "comgui-launcher.py"`    
+    c. Test that the output `dist/comgui.exe` can run and then move it to the base repo directory, overriding the old one
 0. Merge to master    
 0. Tag master as the new version    
 0. Recompile and push the PyPI dist    
