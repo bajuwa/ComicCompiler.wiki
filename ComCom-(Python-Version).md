@@ -10,7 +10,7 @@ Regardless of what version you're using (exe or command line) you will need to i
 1. In a command line terminal (any is fine), run `pip install comicom`    
   
 ## FAQ
-TBD via issue #65
+TBD via issue [#65](https://github.com/bajuwa/ComicCompiler/issues/65)
 - Page heights are inconsistent   
        - Try changing the [Breakpoint Mode Detection](#breakpoint-detection-mode) via  `-b 1`
 - Pages are too short  
