@@ -28,10 +28,30 @@ The arguments for **comcom.py** are all optional, and if left unspecified they w
 **Default:** 5000  
 The minimum allowed pixel height per page.  When combining images, the script will not start looking for a breakpoint until it has first hit this height requirement.
 
+### Input Files
+**Shorthand:** -f [file names or regex patterns ...]        
+**Longhand:** --input-files [file names or regex patterns ...]        
+**Default:** ["image*.jpg"]     
+Will only combine files that match the given list of file names or regex patterns.  Regex is resolved via pythons [glob.glob](https://docs.python.org/2/library/glob.html) method     
+**Examples:**      
+- `comicom.py -f ./image*.jpg` will combine all files in your current directory that start with "image" and have the ".jpg" extension     
+- `comicom.py -f ./image000.jpg ./image001.jpg ./image002.jpg` will only combine the three images given, if they exist in the current directory.     
+- `comicom.py -f ./part1/*.jpg ./part2/*.jpg ./part3/*.jpg` will only combine all jpg images found in the 3 folders part1, part2, part3.     
+- `comicom.py -f ./image00[0-9].jpg ./image011.jpg` will only combine the images numbered 000-009 as well as 011, if they exist in the current directory.     
+
+### Input File Name Prefix 
+**Longhand:** --disable-input-sort  
+**Default:** False 
+If this value is present, then the program will not try to sort the input images and will process them in the exact order they are given/resolved.
+**Examples:**      
+- `comicom.py -f ./image3.jpg ./image2.jpg ./image1.jpg` will combine the images in 1-2-3 order.    
+- `comicom.py -f ./image3.jpg ./image2.jpg ./image1.jpg --disable-input-sort` will combine the images in 3-2-1 order.         
+
 ### Input File Name Prefix
 **Shorthand:** -i [text]   
 **Longhand:** --input-file-prefix [text]  
 **Default:** "image"  
+**[DEPRECATED] Use the -f parameter instead**
 Will only combine images that start with this text.  
 **Example:** if a directory contains image001.jpg image002.jpg and test.jpg, and you run `comcom -i image`, only image001.jpg and image002.jpg will be combine in to the final page file.
 
@@ -39,8 +59,7 @@ Will only combine images that start with this text.
 **Shorthand:** -e [text]   
 **Longhand:** --extension [text]   
 **Default:** ".jpg"  
-The file extension of your input images and your output page files. This value is also included in the initial file selection pattern.  
-**Example:** if a directory contains image001.jpg image002.jpg and image003.png, and you run `comcom -e jpg`, only image001.jpg and image002.jpg will be combine in to the final page000.jpg file (the png file will be excluded).
+The file extension of your output page files. 
 
 ### Output Page File Prefix
 **Shorthand:** -o [text]   
@@ -65,6 +84,7 @@ The explicit width of the output pages. If no value is given, or a value of 0 is
 **Shorthand:** -id [text]   
 **Longhand:** --input-directory [text]   
 **Default:** "./"  
+**[DEPRECATED] Use the -f parameter instead**
 The path to the directory you want to collect image files from. By default it's set to "./" which refers to your **current working directory**, aka the location you're in when you run the script.
 
 ### Include Subdirectories
@@ -124,7 +144,13 @@ Adds an additional decimal notation colour you want to split on.
 **Shorthand:** -ce [number]   
 **Longhand:** --colour-error-tolerance [number]   
 **Default:** 0  
-If the images aren't always the exact same colour but are often within a range of colours, change this value to allow for more variance in what decimal colour values are 'accepted' to split by.  Regardless of this error tolerance, the entire horizontal line must still be a solid colour. 
+If the images breakpoints aren't always the exact same shade of your specified colour, increasing this value will allow Comcicom to split of colours that are 'close' to the ones you've specified.  Regardless of this error tolerance, the entire horizontal line must still be a solid colour.  When changing this value, take in to account these are error tolerances on the decimal notation of the colour, ie 0 for black and 65355 for white.
+
+### Colour Split Standard Deviation
+**Shorthand:** -csd [number]   
+**Longhand:** --colour-standard-deviation [number]   
+**Default:** 0  
+If the images aren't always the exact same colour but are often within a range of colours, change this value to allow for more variance in what decimal colour values are 'accepted' to split by.  The higher this value, the more 'noise' is allowed in the breakpoints. 
 
 ### Logging Mode
 **Shorthand:** -l [number]   
