@@ -2,7 +2,7 @@
 Regardless of what version you're using (exe or command line) you will need to install [ImageMagick (Version 7)](https://imagemagick.org/script/download.php).  It's a simple installation, just click 'next' through and accept all defaults.
 
 #### ComGUI.exe
-1. Download the `comgui.exe`, put it anywhere you want, and double click to open.
+1. Download [comgui.exe](https://github.com/bajuwa/ComicCompiler/blob/master/comgui.exe), put it anywhere you want, and double click to open.
 
 #### Command Line
 1. Install [Python 3.7.x](https://www.python.org/downloads/)
