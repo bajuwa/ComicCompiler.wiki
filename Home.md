@@ -4,15 +4,14 @@ A small collection of programs that allows you to download and stich webtoons or
 A small demo of the compilation process can be seen here, or you can [view all demos](https://github.com/bajuwa/ComicCompiler/blob/master/demos/):   
 ![ComCom demo](https://github.com/bajuwa/ComicCompiler/blob/master/demos/simple.gif)
 
-#### ManDL
+#### ComGUI.exe
+A Graphical UI that allows you to access and run [Comicom.py](#comcom-python-version) without having to use the terminal or install Python.
+
+#### Comicom.py
+A python script installed via `pip install comicom` and run via command line that stitches images together and splits them up in to pages.  When splitting pages the program will do so in a way that does not cut through text or speech bubbles.  This also comes packaged with `comgui-launcher.py` which gives you access to ComGUI as well.
+
+#### ManDL.user.js
 A javascript program that you add to [Tampermonkey](https://chrome.google.com/webstore/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo) in order to help load and download the images off of common online chinese comic readers. This program is very minimal as there are other solutions out there that people may already be using.
-
-#### Comicom (Python Version)
-A python script that you run via a terminal in order to stitch images together and then split them up in to pages.  When splitting pages the program will do so in a way that does not cut through text or speech bubbles.
-
-#### ComGUI
-A Graphical UI that can be triggered as an exe program that allows you to access and run [Comicom](#comcom-python-version) without having to use the terminal.
-**This is not yet available**
 
 ## Legacy Programs
 #### ComCom (Shell Version)
