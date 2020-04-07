@@ -1,0 +1,8 @@
+* [Home](https://github.com/bajuwa/ComicCompiler/wiki/)     
+* [Installation](https://github.com/bajuwa/ComicCompiler/wiki/Installation)     
+* Tutorials:     
+    * [Demo](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Demo)     
+    * [FAQ](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-FAQ)     
+    * [Input Settings](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Input-Settings)     
+* Developers:     
+    * [Release Checklist](https://github.com/bajuwa/ComicCompiler/wiki/) 
