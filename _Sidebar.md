@@ -5,4 +5,4 @@
     * [FAQ](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-FAQ)     
     * [Input Settings](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Input-Settings)     
 * Developers:     
-    * [Release Checklist](https://github.com/bajuwa/ComicCompiler/wiki/) 
+    * [Release Checklist](https://github.com/bajuwa/ComicCompiler/wiki/Dev---Release-Checklist) 
