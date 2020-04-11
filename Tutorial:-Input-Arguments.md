@@ -5,9 +5,9 @@ These settings will tell Comic Compiler where to find the input images for your 
 
 ### Input Files
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
-<td><b>Shorthand:</b></td><td>
+<table width="100%">
+<tr><td colspan=2><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-input.PNG"></td></tr>
+<tr><td><b>Shorthand:</b></td><td>
 -f [file names or regex patterns ...]
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
@@ -32,8 +32,8 @@ Will only combine files that match the given list of file names or regex pattern
 # 
 
 ### Disable Input Sort
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr>
 <td><b>Shorthand:</b></td><td>
 
 </td></tr>
@@ -58,8 +58,8 @@ If this value is present, then the program will not try to sort the input images
 
 ### Input File Name Prefix
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr>
 <td><b>Shorthand:</b></td><td>
 -i [text]   
 </td></tr>
@@ -84,8 +84,8 @@ Will only combine images that start with this text.
 
 ### Input Directory
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr>
 <td><b>Shorthand:</b></td><td>
 -id [text]   
 </td></tr>
@@ -107,9 +107,9 @@ The path to the directory you want to collect image files from. By default it's 
 
 ### Output Directory
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
-<td><b>Shorthand:</b></td><td>
+<table width="100%">
+<tr><td colspan=2><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-output-directory.PNG"></td></tr>
+<tr><td><b>Shorthand:</b></td><td>
 -od [text]   
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
@@ -133,8 +133,8 @@ These settings will control what the final pages look like once stitched togethe
 
 ### Output Page File Prefix
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-output-page.PNG"></td>
 <td><b>Shorthand:</b></td><td>
 -o [text] 
 </td></tr>
@@ -155,8 +155,8 @@ The text that will go at the start of each output page name. The prefix is follo
 
 ### Output Page Starting Number
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-output-page.PNG"></td>
 <td><b>Shorthand:</b></td><td>
 -osn [number]   
 </td></tr>
@@ -175,10 +175,32 @@ The number of the first output page.
 
 # 
 
+### File Extension
+
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-output-page.PNG"></td>
+<td><b>Shorthand:</b></td><td>
+-e [text] 
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--extension [text]   
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+".jpg"  
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
+The file extension of your output page files. 
+
+# 
+
 ### Output Page Width
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-output-page.PNG"></td>
 <td><b>Shorthand:</b></td><td>
 -ow [number]
 </td></tr>
@@ -198,32 +220,10 @@ The explicit width of the output pages. If no value is given, or a value of 0 is
 
 # 
 
-### File Extension
-
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
-<td><b>Shorthand:</b></td><td>
--e [text] 
-</td></tr>
-<tr><td><b>Longhand:</b></td><td>
---extension [text]   
-</td></tr>
-<tr><td><b>Default:</b></td><td>
-".jpg"  
-</td></tr>
-<tr><td><b>GUI:</b></td><td>
-
-</td></tr>
-</table>
-
-The file extension of your output page files. 
-
-# 
-
 ### Minimum Height Per Page
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-output-page.PNG"></td>
 <td><b>Shorthand:</b></td><td>
 -m [number] 
 </td></tr>
@@ -247,8 +247,8 @@ These settings will control how Comic Compiler searches for 'breakpoints' within
 
 ### Breakpoint Detection Mode
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-breakpoints-options.PNG"></td>
 <td><b>Shorthand:</b></td><td>
 -b [number]
 </td></tr>
@@ -271,8 +271,8 @@ The "mode" that the script uses to detect where to split up pages. In general, t
 
 ### Breakpoint Row Check Increments
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr>
 <td><b>Shorthand:</b></td><td>
 -bi [text]
 </td></tr>
@@ -296,8 +296,8 @@ When in **Breakpoint Detection Mode #1 (Dynamic Search)** this value controls ho
 
 ### Breakpoint Row Check Multiplier
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr>
 <td><b>Shorthand:</b></td><td>
 -bm [text]
 </td></tr>
@@ -322,8 +322,8 @@ When in **Breakpoint Detection Mode #1 (Dynamic Search)** this value controls ho
 
 ### Split Pages on Colours
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-breakpoints.PNG"></td>
 <td><b>Shorthand:</b></td><td>
 -c [space separated list of numbers]
 </td></tr>
@@ -348,8 +348,8 @@ The decimal notation of the **grayscale** colour you want to split on.  Use 6553
 
 ### Split Pages on Additional Colours
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr>
 <td><b>Shorthand:</b></td><td>
 -C [list of numbers]
 </td></tr>
@@ -375,8 +375,8 @@ Adds an additional decimal notation colour you want to split on.
 
 ### Colour Split Error Tolerance
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-breakpoints.PNG"></td>
 <td><b>Shorthand:</b></td><td>
 -ce [number]   
 </td></tr>
@@ -400,8 +400,8 @@ If the images breakpoints aren't always the exact same shade of your specified c
 
 ### Colour Split Standard Deviation
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-breakpoints.PNG"></td>
 <td><b>Shorthand:</b></td><td>
 -csd [number]   
 </td></tr>
@@ -429,8 +429,8 @@ These settings will not necessarily change the compilation process itself, but t
 
 ### Logging Mode
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-extras-log-options.PNG"></td>
 <td><b>Shorthand:</b></td><td>
 -l [number]
 </td></tr>
@@ -454,8 +454,8 @@ Controls how much text is output to the console while the script is running. Mod
 
 ### Confirm Exit
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr>
 <td><b>Shorthand:</b></td><td>
 -x
 </td></tr>
@@ -476,8 +476,8 @@ If set, when the program finishes compiling it will prompt you to press enter be
 
 ### Clean Output Directory 
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-extras.PNG"></td>
 <td><b>Shorthand:</b></td><td>
 
 </td></tr>
@@ -498,8 +498,8 @@ If set, before the new pages are compiled the program will delete the configured
 
 ### Open On Complete
 
-<table>
-<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-extras.PNG"></td>
 <td><b>Shorthand:</b></td><td>
 --open
 </td></tr>
