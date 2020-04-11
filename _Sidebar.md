@@ -3,6 +3,6 @@
 * Tutorials:     
     * [Demo](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Demo)     
     * [FAQ](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-FAQ)     
-    * [Input Settings](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Input-Settings)     
+    * [Input Settings](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Input-Arguments)     
 * Developers:     
     * [Release Checklist](https://github.com/bajuwa/ComicCompiler/wiki/Dev---Release-Checklist) 
