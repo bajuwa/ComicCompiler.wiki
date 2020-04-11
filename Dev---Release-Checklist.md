@@ -18,7 +18,7 @@
     b. PyPI : https://pypi.org/project/comicom/     
     c. Guide : https://packaging.python.org/tutorials/packaging-projects/    
     d. Note: Need to do this from terminal and not windows gitbash due to bug in twine and/or pypi    
-0. Verify all documentation is still accurate    
+0. Verify all documentation is still accurate; Use this for TOC: https://magnetikonline.github.io/markdown-toc-generate/    
     a. Installation steps    
     b. Command line arguments    
     c. FAQ / Tutorials    
