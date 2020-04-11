@@ -1,3 +1,32 @@
+#### Table of Contents
+- [Input/Output Directories](#inputoutput-directories)
+	- [Input Files](#input-files)
+	- [Disable Input Sort](#disable-input-sort)
+	- [Input File Name Prefix](#input-file-name-prefix)
+	- [Input Directory](#input-directory)
+	- [Output Directory](#output-directory)
+- [Output Page Settings](#output-page-settings)
+	- [Output Page File Prefix](#output-page-file-prefix)
+	- [Output Page Starting Number](#output-page-starting-number)
+	- [File Extension](#file-extension)
+	- [Output Page Width](#output-page-width)
+	- [Minimum Height Per Page](#minimum-height-per-page)
+- [Breakpoint Settings](#breakpoint-settings)
+	- [Breakpoint Detection Mode](#breakpoint-detection-mode)
+	- [Breakpoint Row Check Increments](#breakpoint-row-check-increments)
+	- [Breakpoint Row Check Multiplier](#breakpoint-row-check-multiplier)
+	- [Split Pages on Colours](#split-pages-on-colours)
+	- [Split Pages on Additional Colours](#split-pages-on-additional-colours)
+	- [Colour Split Error Tolerance](#colour-split-error-tolerance)
+	- [Colour Split Standard Deviation](#colour-split-standard-deviation)
+- [Extra Settings](#extra-settings)
+	- [Logging Mode](#logging-mode)
+	- [Confirm Exit](#confirm-exit)
+	- [Clean Output Directory](#clean-output-directory)
+	- [Open On Complete](#open-on-complete)
+
+#
+
 ## Input/Output Directories
 These settings will tell Comic Compiler where to find the input images for your chapter and where to put the stitched pages when it's done. 
 
