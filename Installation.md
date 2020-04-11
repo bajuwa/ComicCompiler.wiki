@@ -3,12 +3,13 @@ There are two ways to use Comicom, either via the ComGUI.exe or via command line
 ### ComGUI.exe
 1. Install [ImageMagick (Version 7)](https://imagemagick.org/script/download.php).  It's a simple installation, just click 'next' through and accept all defaults.
 1. Download [comgui.exe](https://github.com/bajuwa/ComicCompiler/blob/master/comgui.exe), put it in anywhere you want (but probably not `Downloads` because you might accidentally delete it)   
-    a. For ease of use, you can also right-click the exe you've downloaded and select either `Pin to Start`, `Pin to Taskbar`, or `Send to > Desktop (create shortcut)`
+    1. For ease of use, you can also right-click the exe you've downloaded and select either `Pin to Start`, `Pin to Taskbar`, or `Send to > Desktop (create shortcut)`
 1. When you want to compile images, just double click the exe (or click from your start menu, taskbar, or desktop shortcut) and away you go~
 
 ### Command Line
 1. Install [ImageMagick (Version 7)](https://imagemagick.org/script/download.php).  It's a simple installation, just click 'next' through and accept all defaults.
 1. Install [Python 3.7.x](https://www.python.org/downloads/)
+     1. On the "Install Now" page, make sure to select **Add Python 3.7 to PATH**     
      1. If you have another version of Python 3 available you can try that, but no guarantees all commands/dependencies will be compatible.
 1. In a command line terminal, run `pip install comicom`    
 1. When you want to compile images just run the following command from your terminal `comicom.py [your args here]`
