@@ -1,154 +1,517 @@
-The arguments for **comicom.py** are all optional, and if left unspecified they will use the defaults specified below.  
-**TBD:** Upgrading this page to also include a small screenshot of where the value is in the GUI
+## Input/Output Directories
+These settings will tell Comic Compiler where to find the input images for your chapter and where to put the stitched pages when it's done. 
 
-### Minimum Height Per Page
-**Shorthand:** -m [number]  
-**Longhand:** --min-height-per-page [number]  
-**Default:** 5000  
-The minimum allowed pixel height per page.  When combining images, the script will not start looking for a breakpoint until it has first hit this height requirement.
+# 
 
 ### Input Files
-**Shorthand:** -f [file names or regex patterns ...]        
-**Longhand:** --input-files [file names or regex patterns ...]        
-**Default:** ["image*.jpg"]     
-Will only combine files that match the given list of file names or regex patterns.  Regex is resolved via pythons [glob.glob](https://docs.python.org/2/library/glob.html) method     
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-f [file names or regex patterns ...]
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--input-files [file names or regex patterns ...]   
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+["image*.jpg"]
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+Using "Import Folder" will use wildcards to use all files within the selected folder as input. If you only want a specific set of files from a given folder, use "Import Files" instead. After using the file picker, you can always manually modify the text in the input/output fields before running.
+</td></tr>
+</table>
+
+Will only combine files that match the given list of file names or regex patterns.  Regex is resolved via pythons [glob.glob](https://docs.python.org/2/library/glob.html) method.
+   
 **Examples:**      
 - `comicom.py -f ./image*.jpg` will combine all files in your current directory that start with "image" and have the ".jpg" extension     
 - `comicom.py -f ./image000.jpg ./image001.jpg ./image002.jpg` will only combine the three images given, if they exist in the current directory.     
 - `comicom.py -f ./part1/*.jpg ./part2/*.jpg ./part3/*.jpg` will only combine all jpg images found in the 3 folders part1, part2, part3.     
 - `comicom.py -f ./image00[0-9].jpg ./image011.jpg` will only combine the images numbered 000-009 as well as 011, if they exist in the current directory.     
 
-### Input File Name Prefix 
-**Longhand:** --disable-input-sort  
-**Default:** False 
-If this value is present, then the program will not try to sort the input images and will process them in the exact order they are given/resolved.
+# 
+
+### Disable Input Sort
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--disable-input-sort
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+False     
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+This is not yet available in the GUI version
+</td></tr>
+</table>
+
+If this value is present, then the program will not try to sort the input images and will process them in the exact order they are given/resolved.    
+ 
 **Examples:**      
 - `comicom.py -f ./image3.jpg ./image2.jpg ./image1.jpg` will combine the images in 1-2-3 order.    
-- `comicom.py -f ./image3.jpg ./image2.jpg ./image1.jpg --disable-input-sort` will combine the images in 3-2-1 order.         
+- `comicom.py -f ./image3.jpg ./image2.jpg ./image1.jpg --disable-input-sort` will combine the images in 3-2-1 order.    
+
+#      
 
 ### Input File Name Prefix
-**Shorthand:** -i [text]   
-**Longhand:** --input-file-prefix [text]  
-**Default:** "image"  
-**[DEPRECATED] Use the -f parameter instead**
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-i [text]   
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--input-file-prefix [text]  
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+"image"  
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
+**[DEPRECATED] Use the [Input Files](#input-files) parameter instead**     
 Will only combine images that start with this text.  
-**Example:** if a directory contains image001.jpg image002.jpg and test.jpg, and you run `comcom -i image`, only image001.jpg and image002.jpg will be combine in to the final page file.
 
-### File Extension
-**Shorthand:** -e [text]   
-**Longhand:** --extension [text]   
-**Default:** ".jpg"  
-The file extension of your output page files. 
+**Examples:** 
+- `comcom -i image` If your input directory contains image001.jpg image002.jpg and test.jpg, only image001.jpg and image002.jpg will be combined in to the final page file.
 
-### Output Page File Prefix
-**Shorthand:** -o [text]   
-**Longhand:** --output-file-prefix [text]   
-**Default:** "page"  
-The text that will go at the start of each output page name. The prefix is followed by a 3 digit number (zero-padded page number) and the **File Extension** that was set that matches the input image file types.
-
-### Output Page Starting Number
-**Shorthand:** -osn [number]   
-**Longhand:** --output-file-starting-number [number]   
-**Default:** 1  
-The number of the first output page.
-
-### Output Page Width
-**Shorthand:** -ow [number]   
-**Longhand:** --output-file-width [number]   
-**Default:** [First input images width]  
-The explicit width of the output pages. If no value is given, or a value of 0 is given, then the output pages will be the same width as the first input image.
-**Note:** This will modify your input images. If you want to avoid losing your original copies then make a backup of them prior to running comcom. 
+# 
 
 ### Input Directory
-**Shorthand:** -id [text]   
-**Longhand:** --input-directory [text]   
-**Default:** "./"  
-**[DEPRECATED] Use the -f parameter instead**
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-id [text]   
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--input-directory [text]   
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+"./"  
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
+**[DEPRECATED] Use the [Input Files](#input-files) parameter instead**     
 The path to the directory you want to collect image files from. By default it's set to "./" which refers to your **current working directory**, aka the location you're in when you run the script.
 
-### Include Subdirectories
-**Shorthand:** -is   
-**Longhand:** --include-sub-directories   
-**Default:** false  
-This will include images in subdirectories.   
-**Example:** If there is ./chapter1/image1/image01.jpg and ./chapter1/image2/image02.jpg and you're using the input directory ./chapter1 then, by default, neither image will be found. Enabling this will include both images assuming they match the prefix pattern and file extensions. 
+# 
 
 ### Output Directory
-**Shorthand:** -od [text]   
-**Longhand:** --output-directory [text]   
-**Default:** "./Compiled/"  
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-od [text]   
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--output-directory [text]  
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+"./Compiled/"
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+Use "Browse" to pick the output folder you'd like to use, or manually type the folder path. If the folder doesn't exist before running the compilation, the folder will be made for you. After using the file picker, you can always manually modify the text in the output directory field before running.
+</td></tr>
+</table>
+
 The path to the directory you want to put the new page files in. By default it's set to "./Compiled/" which will create a new folder called 'Compiled' in your **current working directory**, aka the location you're in when you run the script, and put your generated pages in that folder.
+   
+
+## Output Page Settings
+These settings will control what the final pages look like once stitched together.
+
+# 
+
+### Output Page File Prefix
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-o [text] 
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--output-file-prefix [text]   
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+"page"  
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
+The text that will go at the start of each output page name. The prefix is followed by a 3 digit number (zero-padded page number) and the **File Extension** that was set that matches the input image file types.
+
+# 
+
+### Output Page Starting Number
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-osn [number]   
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--output-file-starting-number [number]
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+1
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
+The number of the first output page.
+
+# 
+
+### Output Page Width
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-ow [number]
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--output-file-width [number]
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+[First input images width]
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
+The explicit width of the output pages. If no value is given, or a value of 0 is given, then the output pages will be the same width as the first input image.
+**Note:** This will modify your input images. If you want to avoid losing your original copies then make a backup of them prior to running comcom.
+
+# 
+
+### File Extension
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-e [text] 
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--extension [text]   
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+".jpg"  
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
+The file extension of your output page files. 
+
+# 
+
+### Minimum Height Per Page
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-m [number] 
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--min-height-per-page [number]
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+5000  
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
+The minimum allowed pixel height per page.  When combining images, the script will not start looking for a breakpoint until it has first hit this height requirement.
+
+## Breakpoint Settings
+These settings will control how Comic Compiler searches for 'breakpoints' within the pages.  Breakpoints are the places in the comic that would make good locations to split pages without cutting across text.
+
+# 
 
 ### Breakpoint Detection Mode
-**Shorthand:** -b [number]   
-**Longhand:** --breakpoint-detection-mode [number]   
-**Default:** 0  
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-b [number]
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--breakpoint-detection-mode [number]
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+0 ("End of File")
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
 The "mode" that the script uses to detect where to split up pages. In general, the script will continue to combine images until it  reaches your specified **Minimum Page Height** requirement. After that requirement is hit, it will then start looking for breakpoints. This mode setting controls how the script tries to find these breakpoints.   
-**Mode 0:** This is the simplest mode and runs the fastest. It will try to break pages when it adds an image that *ends in a single line of the breakpoint colour*. This means that if your series of images often split panels across images, you will likely generate randomly long page files.  If that's the case, then use mode 1 instead.   
-**Mode 1:** This is a more complex algorithm that could take a bit longer as it may need to search the entire image for a breakpoint instead of just the last line of the file.  While this mode takes longer, it often produces more consistent page sizes as it can better handle long unbroken panels or images that don't neatly cut between panels.   
+**Mode 0 (End of File):** This is the simplest mode and runs the fastest. It will try to break pages when it adds an image that *ends in a single line of the breakpoint colour*. This means that if your series of images often split panels across images, you will likely generate randomly long page files.  If that's the case, then use mode 1 instead.   
+**Mode 1 (Dynamic Search):** This is a more complex algorithm that could take a bit longer as it may need to search the entire image for a breakpoint instead of just the last line of the file.  While this mode takes longer, it often produces more consistent page sizes as it can better handle long unbroken panels or images that don't neatly cut between panels.
+
+#    
 
 ### Breakpoint Row Check Increments
-**Shorthand:** -bi [text]   
-**Longhand:** --break-points-increment [number]   
-**Default:** 10  
-When in **Breakpoint Detection Mode #1** this value controls how often the script tests a line in an image file for a breakpoint. Increasing this value will make the script run faster, but may cause smaller gaps to be missed when trying to split.  Reducing the value will do the opposite: script runs slower but will more reliably detect smaller gaps between panels.   
-**Example:** When running `comcom -m 1 -bi 10` the script will check row 0 for a breakpoint, then row 10, then row 20, until it either finds a breakpoint or reaches the end of the file.
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-bi [text]
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--break-points-increment [number]
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+10  
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+This is not available in the GUI version
+</td></tr>
+</table>
+
+When in **Breakpoint Detection Mode #1 (Dynamic Search)** this value controls how often the script tests a line in an image file for a breakpoint. Increasing this value will make the script run faster, but may cause smaller gaps to be missed when trying to split.  Reducing the value will do the opposite: script runs slower but will more reliably detect smaller gaps between panels.     
+
+**Examples:** 
+- `comcom -m 1 -bi 10` will check row 0 for a breakpoint, then row 10, then row 20, until it either finds a breakpoint or reaches the end of the file.
+
+# 
 
 ### Breakpoint Row Check Multiplier
-**Shorthand:** -bm [text]   
-**Longhand:** --break-points-multiplier [number]   
-**Default:** 20  
-When in **Breakpoint Detection Mode #1** this value controls how large of a vertical area is pre-tested for a breakpoint before iterating over rows via **Breakpoint Row Check Increments**.   
-**Example:** When running `comcom -m 1 -bi 10 -bm 20` this script will first check a vertical strip down the center of the image that's 200 pixels tall (where bi of 10 times bm of 20 equals 200). If this 200 pixel space doesn't contain any breakpoints then the script will skip that area and check the next area of 200 pixels. This value can help reduce the number of horizontal rows tested which will reduce script run time.     
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-bm [text]
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--break-points-multiplier [number]
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+20
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+This is not available in the GUI version
+</td></tr>
+</table> 
+
+When in **Breakpoint Detection Mode #1 (Dynamic Search)** this value controls how large of a vertical area is pre-tested for a breakpoint before iterating over rows via **Breakpoint Row Check Increments**.
 **Note:** When increasing/decreasing the **Check Increments** value, consider decreasing/increasing the **Check Multiplier** such that you stay in a range close to 200-300 pixels, otherwise you may lose performance benefits.
 
-### Split Pages on Colours
-**Shorthand:** -c [list of numbers]   
-**Longhand:** --split-on-colour [list of numbers]       
-**Default:** 0 [pure black] and 65535 [pure white]      
-The decimal notation of the colour you want to split on.  Use 65535 for white (which is the default), 0 for black, or any number in that range for your intended colour.    
-**Note:** This argument explicitly sets the colours you want to break on, overriding the previous values.    
-**Example:** `comcom -c 123` will use the colour 123 instead of 0 and 65535     
+**Examples:** 
+- `comcom -m 1 -bi 10 -bm 20` will first check a vertical strip down the center of the image that's 200 pixels tall (where bi of 10 times bm of 20 equals 200). If this 200 pixel space doesn't contain any breakpoints then the script will skip that area and check the next area of 200 pixels. This value can help reduce the number of horizontal rows tested which will reduce script run time. 
 
-### Split Pages on Additional Colours    
-**Shorthand:** -C [list of numbers]       
-**Longhand:** --additional-split-on-colour [list of numbers]           
-**Default:** none      
+# 
+
+### Split Pages on Colours
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-c [space separated list of numbers]
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--split-on-colour [space separated list of numbers]
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+0 [pure black] and 65535 [pure white]
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
+The decimal notation of the **grayscale** colour you want to split on.  Use 65535 for white (which is the default), 0 for black, or any number in that range for your intended colour.    
+**Note:** This argument explicitly sets the colours you want to break on, overriding the previous values.  
+  
+**Examples:** 
+- `comcom -c 123` will use the colour 123 instead of 0 and 65535     
+
+# 
+
+### Split Pages on Additional Colours
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-C [list of numbers]
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--additional-split-on-colour [list of numbers]
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+none
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+This is not included in the GUI as you can directly change the original [Split Pages on Colours](#split-pages-on-colours) values instead.
+</td></tr>
+</table>    
+
 Adds an additional decimal notation colour you want to split on.     
-**Note:** This argument will add a single new colour to the list of colours you want to break on.  You can add as many colours as you want by adding more `+c` arguments.         
-**Example:** `comcom -C 123 456 789` will use the colours: 0, 65535, 123, 456, 789        
-**Example:** `comcom -c 123 456 789` will use the colours: 123, 456, 789        
+**Note:** This argument will add a single new colour to the list of colours you want to break on.  You can add as many colours as you want by adding more `-C` arguments.         
+
+**Examples:** 
+- `comcom -C 123 456 789` will use the colours: 0, 65535, 123, 456, 789 (where 0 and 65535 came from the original default values)            
+- `comcom -c 123 456 789` will use the colours: 123, 456, 789        
+
+# 
 
 ### Colour Split Error Tolerance
-**Shorthand:** -ce [number]   
-**Longhand:** --colour-error-tolerance [number]   
-**Default:** 0  
-If the images breakpoints aren't always the exact same shade of your specified colour, increasing this value will allow Comcicom to split of colours that are 'close' to the ones you've specified.  Regardless of this error tolerance, the entire horizontal line must still be a solid colour.  When changing this value, take in to account these are error tolerances on the decimal notation of the colour, ie 0 for black and 65355 for white.
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-ce [number]   
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--colour-error-tolerance [number] 
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+0
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
+If the images breakpoints aren't always the exact same shade of your specified colour, increasing this value will allow Comic Compiler to split of colours that are 'close' to the ones you've specified.  Regardless of this error tolerance, the entire horizontal line must still be a solid colour.  When changing this value, take in to account these are error tolerances on the decimal notation of the colour, ie 0 for black and 65355 for white.
+
+**Examples:**
+- `comicom.py -ce 10000` will use white and black as it's default breakpoint colours, but the 'error tolerance' will allow light grays and dark grays to also be included. [See this test case for more visual examples.](https://github.com/bajuwa/ComicCompiler/tree/master/tests/colour-error)
+
+# 
 
 ### Colour Split Standard Deviation
-**Shorthand:** -csd [number]   
-**Longhand:** --colour-standard-deviation [number]   
-**Default:** 0  
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-csd [number]   
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--colour-standard-deviation [number]
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+0
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
 If the images aren't always the exact same colour but are often within a range of colours, change this value to allow for more variance in what decimal colour values are 'accepted' to split by.  The higher this value, the more 'noise' is allowed in the breakpoints. 
+**Note:** In order to use standard deviation, you must also use a colour error tolerance that is higher than the standard deviation value.
+
+**Examples:**
+- `comicom.py -ce 10000 -csd 3000` will use white and black as it's default breakpoint colours, with an 'error tolerance' that will allow light grays and dark grays to be included. With the standard deviation of 3000 it will allow the breakpoint to be a variety of grays instead of requiring a completely solid line of gray.  [See this test case for more visual examples.](https://github.com/bajuwa/ComicCompiler/tree/master/tests/colour-standard-deviation)
+
+## Extra Settings
+These settings will not necessarily change the compilation process itself, but they can activate small convenience features.
+
+# 
 
 ### Logging Mode
-**Shorthand:** -l [number]   
-**Longhand:** --logging-mode [number], --debug, --verbose   
-**Default:** 0  
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-l [number]
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--logging-mode [number], --debug, --verbose
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+0 ("Info")
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+This is available as a dropdown menu that selects based on text instead of level number: Info, Debug, Verbose
+</td></tr>
+</table>
+
 Controls how much text is output to the console while the script is running. Mode 0 only reports the bare minimum of which image range was compiled into which page file.  Mode 1 (aka debug) reports additional info that describes which broad 'decisions' were made during the scripts execution. Mode 2 (aka verbose) will report everything in debug mode as well as specific data values that lead to the script decisions.   
-**Example:** `comcom -l 1` is equivalent to `comcom --debug` and `comcom -l 2` is equivalent to `comcom --verbose`
+
+**Examples:** 
+- `comcom -l 1` is equivalent to `comcom --debug` and `comcom -l 2` is equivalent to `comcom --verbose`
+
+# 
 
 ### Confirm Exit
-**Shorthand:** -x    
-**Default:** unset      
-If set, when the program finishes compiling it will prompt you to press enter before terminating itself. This can be useful if you've triggered comcom through other means and don't want the pop up terminal to close immediately after it's done.
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+-x
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+unset/False
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+This is not available in the GUI version as it is only relevant to command terminal prompts opened during the course of other scripts.
+</td></tr>
+</table>
+
+If set, when the program finishes compiling it will prompt you to press enter before terminating itself. This can be useful if you've triggered comcom through other means and don't want the pop up terminal to close immediately after it's done.    
+
+# 
 
 ### Clean Output Directory 
-**Longhand:** --clean    
-**Default:** unset      
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--clean
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+unset/False
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
 If set, before the new pages are compiled the program will delete the configured output directory.  This is good if you're reattempting a comcom command and don't want to mix the new pages with the old.
 
+# 
+
 ### Open On Complete
-**Longhand:** --open    
-**Default:** unset      
+
+<table>
+<tr><td rowspan="4" width="200"><img src="http://sweetclipart.com/multisite/sweetclipart/files/x_mark_red_circle.png"></td>
+<td><b>Shorthand:</b></td><td>
+--open
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+unset/False
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>  
+
 If set, after the new pages are compiled the program will open the directory it was working in via windows explorer.
