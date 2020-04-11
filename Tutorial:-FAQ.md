@@ -1,17 +1,31 @@
-TBD via issue [#65](https://github.com/bajuwa/ComicCompiler/issues/65)
-## What is Comicom?
-#### What does Comicom even do?
-TBD
-#### How do I run Comicom?
-TBD
+- [What is Comic Compiler?](#what-is-comic-compiler)
+	- [What does Comic Compiler even do?](#what-does-comic-compiler-even-do)
+	- [How do I run Comic Compiler?](#how-do-i-run-comic-compiler)
+	- [What are "breakpoints"?](#what-are-breakpoints)
+- [Troubleshooting Compiled Pages](#troubleshooting-compiled-pages)
+	- [The compiled pages are too short!](#the-compiled-pages-are-too-short)
+	- [The compiled pages are all different heights, how can I fix this?](#the-compiled-pages-are-all-different-heights-how-can-i-fix-this)
+	- [It says "Cannot find any images" even though the files are there!](#it-says-cannot-find-any-images-even-though-the-files-are-there)
+- [Troubleshooting Errors](#troubleshooting-errors)
+	- [Eek! Windows says ComGUI.exe is dangerous!](#eek-windows-says-comguiexe-is-dangerous)
+	- [I tried running it but, it said it couldn't find "ImageMagick"?](#i-tried-running-it-but-it-said-it-couldnt-find-imagemagick)
+
+## What is Comic Compiler?
+#### What does Comic Compiler even do?
+Comic Compiler vertically stitches together fragmented images and then splits them back in to "pages" based on the available breakpoints. Usually this is needed if you have digital comic book images that have been split and saved as individual panels and you want to view them as larger, connected 'pages'.
+#### How do I run Comic Compiler?
+There are two ways to install and use Comic Compiler. The easiest way is usually via the `ComGUI.exe` as this has simpler installation instructions and also has help links directly back to this wiki. The other way is via the command line python script. For more information on how to run these, follow the [installation instructions](https://github.com/bajuwa/ComicCompiler/wiki/Installation).
 #### What are "breakpoints"?
-TBD
+Breakpoints are the places in the series of images that would make good locations to split pages without cutting across text.  For comics, this usually means the whitespace between panels, but depending on the artstyle of the series you may [define your breakpoints differently](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Input-Arguments#breakpoint-settings). 
 ## Troubleshooting Compiled Pages
-#### Page heights are inconsistent   
-Try changing the [Breakpoint Detection Mode](#breakpoint-detection-mode) via  `-b 1`
-#### Pages are too short  
-Increase the [Minimum Height Per Page](#minimum-height-per-page) 
-#### My images aren't named `image001.jpg` / Error: "Cannot find any images"  
-Change the [Input File Name Prefix](#input-file-name-prefix).  You can also ignore input file prefix via `-i ""` if you know all the files in the directory are supposed to be included.
+#### The compiled pages are too short!
+Increase the [Minimum Height Per Page](#minimum-height-per-page)!
+#### The compiled pages are all different heights, how can I fix this?   
+This may be a problem with which [Breakpoint Detection Mode](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Input-Arguments#breakpoint-settings) you're using.  Try changing the mode to 'Dynamic Search' and try again.
+#### It says "Cannot find any images" even though the files are there!
+Make sure that your [Input Files](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Input-Arguments#input-files) is correct, including any wildcards you may be using.  If you're using `ComGUI.exe` make sure you're not using a 'relative path' (those will start with "./" or "../") as it's likely not pointing to the place you think it is!
 ## Troubleshooting Errors
-TBD
+#### Eek! Windows says ComGUI.exe is dangerous!
+It's not! Windows thinks it's a dangerous program because it is an 'exe' that can manipulate the files on your computer.  It also does not "recognize" ComGUI.exe as a safe 'exe' file because I haven't paid someone to "verify" it.  If you still feel uncomfortable and don't want to use ComGUI.exe, you can still install the [Command Line Version](https://github.com/bajuwa/ComicCompiler/wiki/Installation#command-line) which comes with `comgui-launcher.py` that opens the exact same GUI.
+#### I tried running it but, it said it couldn't find "ImageMagick"?
+This program relies on another program called ImageMagick in order to properly read and manipulate image files.  Make sure you've followed the [installation instructions](https://github.com/bajuwa/ComicCompiler/wiki/Installation) as they show you how to install ImageMagick. Also make sure to close and reopen ComGUI.exe or your terminal after installation in order pick up on the PATH variables that ImageMagick creates.
