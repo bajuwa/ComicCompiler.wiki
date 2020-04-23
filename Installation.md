@@ -3,6 +3,7 @@ There are two ways to use Comicom, either via the ComGUI.exe or via command line
 ### ComGUI.exe
 1. Install [ImageMagick (Version 7)](https://imagemagick.org/script/download.php).  It's a simple installation, just click 'next' through and accept all defaults.
 1. Download [comgui.exe](https://github.com/bajuwa/ComicCompiler/blob/master/comgui.exe), put it in anywhere you want (but probably not `Downloads` because you might accidentally delete it)   
+    1. <img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/download-button.PNG" width=600>    
     1. For ease of use, you can also right-click the exe you've downloaded and select either `Pin to Start`, `Pin to Taskbar`, or `Send to > Desktop (create shortcut)`   
     1. FYI your computer may think that this exe is a virus, but that's just because I haven't paid someone to tell your computer it's safe.  [See our FAQ](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-FAQ#eek-windows-says-comguiexe-is-dangerous) for more info about why this is and what alternatives you have.
 1. When you want to compile images, just double click the exe (or click from your start menu, taskbar, or desktop shortcut) and away you go~
