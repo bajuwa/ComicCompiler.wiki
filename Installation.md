@@ -18,3 +18,11 @@ Once you've installed Comicom, head over to our [Tutorial Page](https://github.c
      1. If you have another version of Python 3 available you can try that, but no guarantees all commands/dependencies will be compatible.
 1. In a command line terminal, run `pip install comicom`    
 1. When you want to compile images just run the following command from your terminal `comicom.py [your args here]`
+
+### Updating to New Versions
+If a new version came out since you originally installed Comicom, then don't worry, it's super easy to upgrade!
+
+**Upgrade ComGUI.exe** by simply downloading the latest [comgui.exe](https://github.com/bajuwa/ComicCompiler/blob/master/comgui.exe) file to replace your existing one.      
+**Upgrade comicom.py** by running the pip command `pip install comicom --upgrade`
+
+All done!
