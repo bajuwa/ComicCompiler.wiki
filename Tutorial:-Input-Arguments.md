@@ -24,6 +24,9 @@
 	- [Confirm Exit](#confirm-exit)
 	- [Clean Output Directory](#clean-output-directory)
 	- [Open On Complete](#open-on-complete)
+- [GUI Presets](#gui-presets)
+	- [Profiles](#profiles)
+	- [Colour Presets](#colour-prests)
 
 #
 
