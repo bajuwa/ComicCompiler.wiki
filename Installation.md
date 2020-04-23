@@ -1,5 +1,7 @@
 There are two ways to use Comicom, either via the ComGUI.exe or via command line.  **You only need to download/install one set, not both**.  That said, the command line version includes `comgui-launcher.py` which will also give you access to the same ComGUI as the exe.    
 
+Once you've installed Comicom, head over to our [Tutorial Page](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Demo) to see how it all works!
+
 ### ComGUI.exe
 1. Install [ImageMagick (Version 7)](https://imagemagick.org/script/download.php).  It's a simple installation, just click 'next' through and accept all defaults.
 1. Download [comgui.exe](https://github.com/bajuwa/ComicCompiler/blob/master/comgui.exe), put it in anywhere you want (but probably not `Downloads` because you might accidentally delete it)   
