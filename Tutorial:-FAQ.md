@@ -26,6 +26,12 @@ This may be a problem with which [Breakpoint Detection Mode](https://github.com/
 Make sure that your [Input Files](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Input-Arguments#input-files) is correct, including any wildcards you may be using.  If you're using `ComGUI.exe` make sure you're not using a 'relative path' (those will start with "./" or "../") as it's likely not pointing to the place you think it is!
 ## Troubleshooting Errors
 #### Eek! Windows says ComGUI.exe is dangerous!
-It's not! Windows thinks it's a dangerous program because it is an 'exe' that can manipulate the files on your computer.  It also does not "recognize" ComGUI.exe as a safe 'exe' file because I haven't paid someone to "verify" it.  If you still feel uncomfortable and don't want to use ComGUI.exe, you can still install the [Command Line Version](https://github.com/bajuwa/ComicCompiler/wiki/Installation#command-line) which comes with `comgui-launcher.py` that opens the exact same GUI.
+It's not! Windows thinks it's a dangerous program because it is an 'exe' that can manipulate the files on your computer.  It also does not "recognize" ComGUI.exe as a safe 'exe' file because I haven't paid someone to "verify" it.      
+To get past Windows Defender...      
+| Just click the More Info text... | And then hit 'Run Anyway' |
+| - | - | 
+| ![More Info](https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/windows-defender-protected.png) | ![Run Anyway](https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/windows-defender-run-anyway.png) |            
+
+If you still feel uncomfortable and don't want to use ComGUI.exe, you can still install the [Command Line Version](https://github.com/bajuwa/ComicCompiler/wiki/Installation#command-line) which comes with `comgui-launcher.py` that opens the exact same GUI.       
 #### I tried running it but, it said it couldn't find "ImageMagick"?
 This program relies on another program called ImageMagick in order to properly read and manipulate image files.  Make sure you've followed the [installation instructions](https://github.com/bajuwa/ComicCompiler/wiki/Installation) as they show you how to install ImageMagick. Also make sure to close and reopen ComGUI.exe or your terminal after installation in order pick up on the PATH variables that ImageMagick creates.
