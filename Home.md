@@ -19,4 +19,4 @@ Comicom is a lightweight program that allows you to stich webtoons or other spli
 
 #### Still not sure?  Just watch! 
   
-![ComCom demo](https://github.com/bajuwa/ComicCompiler/blob/master/demos/simple.gif)
+![ComCom demo](https://github.com/bajuwa/ComicCompiler/blob/master/demos/gui-compile.gif)
