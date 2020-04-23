@@ -7,14 +7,11 @@ Alright, so you've followed our [Installation Instructions](https://github.com/b
 
 ### Time To Choose Your Input
 
-<table width="100%">
-<tr><td width="500"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-full-marked-input.PNG"></td>
-<td>
-At the top of the window, you can set up your <a href="https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Input-Arguments#input-files">Input Files</a> and your <a href="https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Input-Arguments#output-directory">Output Directory</a>. Basically just hit the 'Import from Folder' button and pick the folder where you currently have all your images you want to combine.
-<br><br>
+At the top of the window, you can set up your <a href="https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Input-Arguments#input-files">Input Files</a> and your <a href="https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Input-Arguments#output-directory">Output Directory</a>. Basically just hit the 'Import from Folder' button and pick the folder where you currently have all your images you want to combine.      
+
 <b>Tip:</b> If your group uses Google Drive and you've got Backup & Sync, then choose your groups google drive folder as your Output Directory. This way your output pages go directly to your group and you're done that much faster!
-</td></tr>
-</table>
+
+<img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-full-marked-input.PNG">
 
 ### Optional Settings Changes
 
