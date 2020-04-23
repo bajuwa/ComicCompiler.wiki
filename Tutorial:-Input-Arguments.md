@@ -544,3 +544,31 @@ unset/False
 </table>  
 
 If set, after the new pages are compiled the program will open the directory it was working in via windows explorer.
+
+## GUI Presets
+The ComGUI has a few extra things available for user convenience.  While these features exist only in the GUI, the effects they create can still be replicated via CLI (and will be noted in each section).
+
+# 
+
+### Profiles
+
+<img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-profile-options.PNG" width="300">
+
+Profiles are basically a series of configurations that you can save/load whenever you need to reuse them.  These are good to use if you are consistantly using the same settings for a particular series/group/environment and don't wish to reinput the values every time you open Comicom.     
+**CLI Equivalent:** The CLI can replicate this behaviour using features available to your system. Examples include aliases, bash scripts, other python scripts, etc.
+
+# 
+
+### Colour Presets
+
+<img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-colour-presets.PNG" width="300">
+
+Colour presets are a quick way to input the breakpoint colour values you may need to use to get certain breakpoint effects.  While the default colour settings for "Solid Black/White" are usually sufficient for most art styles, sometimes you may not have easily defined solid breakpoints and may need to use presets like "Non-solid Colour" in order to try to break on areas that are transitioning between art scenes.      
+**CLI Equivalent:** The CLI can replicate this behaviour by simply inputing the colour values directly as arguments, as follows:
+
+| Preset Name | Split on Colours -c | Colour Error -ce | Colour St. Dev. -csd |
+| --- | --- | --- | --- |
+| Solid Black/White (default) | 0 65535 | 0 | 0 |
+| Any Solid Colour | 0 | 65535 | 0 |
+| Non-solid B/W | 0 65535 | 10000 | 1000 |
+| Non-solid Colour | 0 | 65535| 1000 |
