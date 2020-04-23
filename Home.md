@@ -13,7 +13,7 @@ Comicom is a lightweight program that allows you to stich webtoons or other spli
 | ... are generalized and not specific to webtoon applications. | ... is custom made for stitching webtoons.  |
 | ... force you to manually select which images to combine, repeating this for every single page. | ... automatically finds and stitches an entire chapter with just a single click. |
 | ... don't take into account that stiches may lead to panels slicing and provides no alternative to the process | ... provides advanced settings to ensure it will slice pages at appropriate positions in order to avoid panel slicing. |
-| ... force you, the human, to make all the decisions, leaving you open to "human error". | ... cuts out the 'human' so there is no "human error". Your final product is generated with absolute perfection and leaves you in awe everytime. |
+| ... force you, the human, to make all the decisions, leaving you open to "human error". | ... cuts out the 'human' so there is no "human error". Your pages will compile flawlessly every time. |
 
 
 
