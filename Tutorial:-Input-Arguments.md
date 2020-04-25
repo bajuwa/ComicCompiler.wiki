@@ -11,8 +11,10 @@
 	- [File Extension](#file-extension)
 	- [Output Page Width](#output-page-width)
 	- [Minimum Height Per Page](#minimum-height-per-page)
+	- [Minimum Height Last Page](#minimum-height-last-page)
 - [Breakpoint Settings](#breakpoint-settings)
 	- [Breakpoint Detection Mode](#breakpoint-detection-mode)
+	- [Breakpoint Buffer](#breakpoint-buffer)
 	- [Breakpoint Row Check Increments](#breakpoint-row-check-increments)
 	- [Breakpoint Row Check Multiplier](#breakpoint-row-check-multiplier)
 	- [Split Pages on Colours](#split-pages-on-colours)
@@ -40,13 +42,13 @@ These settings will tell Comic Compiler where to find the input images for your 
 <table width="100%">
 <tr><td colspan=2><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-input.PNG"></td></tr>
 <tr><td><b>Shorthand:</b></td><td>
--f [file names or regex patterns ...]
+-f [<a href="#formats">Path</a> (space separated for multiple)]   
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---input-files [file names or regex patterns ...]   
+--input-files [<a href="#formats">Path</a> (space separated for multiple)]   
 </td></tr>
 <tr><td><b>Default:</b></td><td>
-["image*.jpg"]
+"image*.jpg"
 </td></tr>
 <tr><td><b>GUI:</b></td><td>
 Using "Import Folder" will use wildcards to use all files within the selected folder as input. If you only want a specific set of files from a given folder, use "Import Files" instead. After using the file picker, you can always manually modify the text in the input/output fields before running.
@@ -93,10 +95,10 @@ If this value is present, then the program will not try to sort the input images
 <table width="100%">
 <tr>
 <td><b>Shorthand:</b></td><td>
--i [text]   
+-i [<a href="#formats">Path</a>]   
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---input-file-prefix [text]  
+--input-file-prefix [<a href="#formats">Path</a>]  
 </td></tr>
 <tr><td><b>Default:</b></td><td>
 "image"  
@@ -119,10 +121,10 @@ Will only combine images that start with this text.
 <table width="100%">
 <tr>
 <td><b>Shorthand:</b></td><td>
--id [text]   
+-id [<a href="#formats">Path</a>]   
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---input-directory [text]   
+--input-directory [<a href="#formats">Path</a>]   
 </td></tr>
 <tr><td><b>Default:</b></td><td>
 "./"  
@@ -142,10 +144,10 @@ The path to the directory you want to collect image files from. By default it's 
 <table width="100%">
 <tr><td colspan=2><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-output-directory.PNG"></td></tr>
 <tr><td><b>Shorthand:</b></td><td>
--od [text]   
+-od [<a href="#formats">Path</a>]   
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---output-directory [text]  
+--output-directory [<a href="#formats">Path</a>]  
 </td></tr>
 <tr><td><b>Default:</b></td><td>
 "./Compiled/"
@@ -190,10 +192,10 @@ The text that will go at the start of each output page name. The prefix is follo
 <table width="100%">
 <tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-output-page.PNG"></td>
 <td><b>Shorthand:</b></td><td>
--osn [number]   
+-osn [integer]   
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---output-file-starting-number [number]
+--output-file-starting-number [integer]
 </td></tr>
 <tr><td><b>Default:</b></td><td>
 1
@@ -234,10 +236,10 @@ The file extension of your output page files.
 <table width="100%">
 <tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-output-page.PNG"></td>
 <td><b>Shorthand:</b></td><td>
--ow [number]
+-ow [integer]
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---output-file-width [number]
+--output-file-width [integer]
 </td></tr>
 <tr><td><b>Default:</b></td><td>
 [First input images width]
@@ -257,20 +259,46 @@ The explicit width of the output pages. If no value is given, or a value of 0 is
 <table width="100%">
 <tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-output-page.PNG"></td>
 <td><b>Shorthand:</b></td><td>
--m [number] 
+<b>Before v1.2:</b> -m [integer] 
+<br><b>After v1.2:</b> -m [<a href="#formats">Pixel, Ratio, Fraction, or Percent</a>] 
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---min-height-per-page [number]
+<b>Before v1.2:</b> --min-height-per-page [integer] 
+<br><b>After v1.2:</b> --min-height-per-page [<a href="#formats">Pixel, Ratio, Fraction, or Percent</a>] 
 </td></tr>
 <tr><td><b>Default:</b></td><td>
-5000  
+5000px  
 </td></tr>
 <tr><td><b>GUI:</b></td><td>
 
 </td></tr>
 </table>
 
-The minimum allowed pixel height per page.  When combining images, the script will not start looking for a breakpoint until it has first hit this height requirement.
+The minimum allowed pixel height per page.  When combining images, the script will not start looking for a breakpoint until it has first hit this height requirement.     
+**Ratio** is determined as "width by height", therefore a ratio of `1:10` will produce pages that are at least 10 times as high as they are wide.
+**Fractions/Percents** are determine by the cumulative image height, therefore a minimum height of `20%` or `1/5` will produce roughly 4-5 pages as each page will be at least 1/5 of the height of all the resulting pages.
+
+# 
+
+### Minimum Height Last Page
+
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-output-page.PNG"></td>
+<td><b>Shorthand:</b></td><td>
+-M [<a href="#formats">Pixel, Ratio, Fraction, or Percent</a>] 
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--min-height-last-page [<a href="#formats">Pixel, Ratio, Fraction, or Percent</a>] 
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+2000px  
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
+The minimum allowed pixel height for the last compiled page.  This means that if the final compiled page is less than this specified value, then it will be combined with the second to last page.
 
 ## Breakpoint Settings
 These settings will control how Comic Compiler searches for 'breakpoints' within the pages.  Breakpoints are the places in the comic that would make good locations to split pages without cutting across text.
@@ -282,22 +310,45 @@ These settings will control how Comic Compiler searches for 'breakpoints' within
 <table width="100%">
 <tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-breakpoints-options.PNG"></td>
 <td><b>Shorthand:</b></td><td>
--b [number]
+-b [integer]
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---breakpoint-detection-mode [number]
+--breakpoint-detection-mode [integer]
 </td></tr>
 <tr><td><b>Default:</b></td><td>
-0 ("End of File")
+<b>Before v1.2</b> 0 ("End of File")
+<br><b>After v1.2</b> -1 ("Let Comicom Decide")
 </td></tr>
 <tr><td><b>GUI:</b></td><td>
 
 </td></tr>
 </table>
 
-The "mode" that the script uses to detect where to split up pages. In general, the script will continue to combine images until it  reaches your specified **Minimum Page Height** requirement. After that requirement is hit, it will then start looking for breakpoints. This mode setting controls how the script tries to find these breakpoints.   
+The "mode" that the script uses to detect where to split up pages. In general, the script will continue to combine images until it  reaches your specified [Minimum Height Per Page](#minimum-height-per-page) requirement. After that requirement is hit, it will then start looking for breakpoints. This mode setting controls how the script tries to find these breakpoints.   
+**Mode -1 (Let Comicom Decide):** This 'mode' simply performs some extra preprocessing on the input images to determine which of the other modes will compile the most accurate result in the least amount of time.       
 **Mode 0 (End of File):** This is the simplest mode and runs the fastest. It will try to break pages when it adds an image that *ends in a single line of the breakpoint colour*. This means that if your series of images often split panels across images, you will likely generate randomly long page files.  If that's the case, then use mode 1 instead.   
 **Mode 1 (Dynamic Search):** This is a more complex algorithm that could take a bit longer as it may need to search the entire image for a breakpoint instead of just the last line of the file.  While this mode takes longer, it often produces more consistent page sizes as it can better handle long unbroken panels or images that don't neatly cut between panels.
+
+#    
+
+### Breakpoint Buffer
+
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-breakpoints.PNG"></td>
+<td><b>Shorthand:</b></td><td>
+-bb [<a href="#formats">Pixel or Percent</a>]
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--breakpoint-buffer [<a href="#formats">Pixel or Percent</a>]
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+20px</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>
+
+When in **Breakpoint Detection Mode #1 (Dynamic Search)** this value controls how much additional 'breakpoint space' will be left on the previous page before slicing.  By default this means that it will try to leave at least 20px of extra whitespace at the bottom of any given page.  If there isn't as much whitespace as your given buffer value, it will break with the end of the current patch of whitespace.  If it reaches the end of an image before it finds the 'end' of the current patch of whitespace, it will cut at the end of the file and not continue searching through the next image.
 
 #    
 
@@ -306,10 +357,10 @@ The "mode" that the script uses to detect where to split up pages. In general, t
 <table width="100%">
 <tr>
 <td><b>Shorthand:</b></td><td>
--bi [text]
+-bi [integer]
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---break-points-increment [number]
+--break-points-increment [integer]
 </td></tr>
 <tr><td><b>Default:</b></td><td>
 10  
@@ -331,10 +382,10 @@ When in **Breakpoint Detection Mode #1 (Dynamic Search)** this value controls ho
 <table width="100%">
 <tr>
 <td><b>Shorthand:</b></td><td>
--bm [text]
+-bm [integer]
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---break-points-multiplier [number]
+--break-points-multiplier [integer]
 </td></tr>
 <tr><td><b>Default:</b></td><td>
 20
@@ -357,10 +408,10 @@ When in **Breakpoint Detection Mode #1 (Dynamic Search)** this value controls ho
 <table width="100%">
 <tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-breakpoints.PNG"></td>
 <td><b>Shorthand:</b></td><td>
--c [space separated list of numbers]
+-c [space separated list of integers]
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---split-on-colour [space separated list of numbers]
+--split-on-colour [space separated list of integers]
 </td></tr>
 <tr><td><b>Default:</b></td><td>
 0 [pure black] and 65535 [pure white]
@@ -383,10 +434,10 @@ The decimal notation of the **grayscale** colour you want to split on.  Use 6553
 <table width="100%">
 <tr>
 <td><b>Shorthand:</b></td><td>
--C [list of numbers]
+-C [space separated list of integers]
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---additional-split-on-colour [list of numbers]
+--additional-split-on-colour [space separated list of integers]
 </td></tr>
 <tr><td><b>Default:</b></td><td>
 none
@@ -410,10 +461,10 @@ Adds an additional decimal notation colour you want to split on.
 <table width="100%">
 <tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-breakpoints.PNG"></td>
 <td><b>Shorthand:</b></td><td>
--ce [number]   
+-ce [integer]   
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---colour-error-tolerance [number] 
+--colour-error-tolerance [integer] 
 </td></tr>
 <tr><td><b>Default:</b></td><td>
 0
@@ -435,10 +486,10 @@ If the images breakpoints aren't always the exact same shade of your specified c
 <table width="100%">
 <tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-breakpoints.PNG"></td>
 <td><b>Shorthand:</b></td><td>
--csd [number]   
+-csd [integer]   
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---colour-standard-deviation [number]
+--colour-standard-deviation [integer]
 </td></tr>
 <tr><td><b>Default:</b></td><td>
 0
@@ -464,23 +515,27 @@ These settings will not necessarily change the compilation process itself, but t
 <table width="100%">
 <tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-extras-log-options.PNG"></td>
 <td><b>Shorthand:</b></td><td>
--l [number]
+-l [integer]
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
---logging-mode [number], --debug, --verbose
+--logging-mode [integer], --error, --info, --warn, --debug, --verbose
 </td></tr>
 <tr><td><b>Default:</b></td><td>
-0 ("Info")
+<b>Before v1.2</b> Info     
+<br><b>After v1.2</b> Warn
 </td></tr>
 <tr><td><b>GUI:</b></td><td>
-This is available as a dropdown menu that selects based on text instead of level number: Info, Debug, Verbose
+This is available as a dropdown menu that selects based on text instead of level number:      
+<br><b>Before v1.2</b> Info, Debug, Verbose      
+<br><b>After v1.2:</b> Error, Info, Warn, Debug, Verbose
 </td></tr>
 </table>
 
 Controls how much text is output to the console while the script is running. Mode 0 only reports the bare minimum of which image range was compiled into which page file.  Mode 1 (aka debug) reports additional info that describes which broad 'decisions' were made during the scripts execution. Mode 2 (aka verbose) will report everything in debug mode as well as specific data values that lead to the script decisions.   
 
 **Examples:** 
-- `comcom -l 1` is equivalent to `comcom --debug` and `comcom -l 2` is equivalent to `comcom --verbose`
+- **Before v1.2:** `comcom -l 1` is equivalent to `comcom --debug` and `comcom -l 2` is equivalent to `comcom --verbose`
+- **After v1.2:** `comcom -l 3` is equivalent to `comcom --debug` and `comcom -l 4` is equivalent to `comcom --verbose`
 
 # 
 
@@ -533,10 +588,10 @@ If set, before the new pages are compiled the program will delete the configured
 <table width="100%">
 <tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-extras.PNG"></td>
 <td><b>Shorthand:</b></td><td>
---open
+
 </td></tr>
 <tr><td><b>Longhand:</b></td><td>
-
+--open
 </td></tr>
 <tr><td><b>Default:</b></td><td>
 unset/False
@@ -547,6 +602,50 @@ unset/False
 </table>  
 
 If set, after the new pages are compiled the program will open the directory it was working in via windows explorer.
+
+# 
+
+### Sort Input Files
+
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-extras.PNG"></td>
+<td><b>Shorthand:</b></td><td>
+
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--disable-input-sort
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+unset/False
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>  
+
+By default, input images will be sorted prior to compilation as it's assumed they're in numbered order. If you want to compile in the specific order given, then set this flag or uncheck it in the GUI.
+
+# 
+
+### Abort On Stich Mismatch
+
+<table width="100%">
+<tr><td rowspan="4" width="300"><img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/gui-extras.PNG"></td>
+<td><b>Shorthand:</b></td><td>
+
+</td></tr>
+<tr><td><b>Longhand:</b></td><td>
+--enable-stitch-check
+</td></tr>
+<tr><td><b>Default:</b></td><td>
+unset/False
+</td></tr>
+<tr><td><b>GUI:</b></td><td>
+
+</td></tr>
+</table>  
+
+If this value is set, then compilation will abort prior to creating any pages if it finds two consecutive input images that don't appear to start/end in the same series of pixels.  When images mismatch in this fashion, it could imply that an input image is missing, or a credit page was included.
 
 ## GUI Presets
 The ComGUI has a few extra things available for user convenience.  While these features exist only in the GUI, the effects they create can still be replicated via CLI (and will be noted in each section).
@@ -575,3 +674,14 @@ Colour presets are a quick way to input the breakpoint colour values you may nee
 | Any Solid Colour | 0 | 65535 | 0 |
 | Non-solid B/W | 0 65535 | 10000 | 1000 |
 | Non-solid Colour | 0 | 65535| 1000 |
+
+## Formats
+Some arguments will allow for special input formats instead of the standard integer or text.  
+
+| Format Name | Pattern | Examples |
+| --- | --- | --- |
+| Path |  | `C:/path/to/my/images/`, `C:/path/to/my/images/image.jpg`, `"C:/path/to/my images/"` |
+| Pixels | [0-9]+(px) | `100`, `100px` |
+| Ratio | [0-9]+:[0-9]+ | `1:1`, `1:5`, `2:5` |
+| Fraction | [0-9]+/[0-9]+ | `1/2`, `1/5` |
+| Percent | [0-9]{1-3}% | `0%`, `42%`, `100%` |
