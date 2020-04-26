@@ -8,7 +8,7 @@
 	- [It says "Cannot find any images" even though the files are there!](#it-says-cannot-find-any-images-even-though-the-files-are-there)
 - [Troubleshooting Errors](#troubleshooting-errors)
 	- [Eek! Windows says ComGUI.exe is dangerous!](#eek-windows-says-comguiexe-is-dangerous)
-	- [How do I trigger comgui-launcher.py without command line?](#i-dont-want-the-exe-how-do-i-trigger-comgui-launcherpy-without-command-line)
+	- [How do I trigger comgui-launcher.py without command line?](#how-do-i-trigger-comgui-launcherpy-without-command-line)
 	- [I tried running it but, it said it couldn't find "ImageMagick"?](#i-tried-running-it-but-it-said-it-couldnt-find-imagemagick)
 
 ## What is Comic Compiler?
