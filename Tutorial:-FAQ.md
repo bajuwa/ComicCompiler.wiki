@@ -8,6 +8,7 @@
 	- [It says "Cannot find any images" even though the files are there!](#it-says-cannot-find-any-images-even-though-the-files-are-there)
 - [Troubleshooting Errors](#troubleshooting-errors)
 	- [Eek! Windows says ComGUI.exe is dangerous!](#eek-windows-says-comguiexe-is-dangerous)
+	- [How do I trigger comgui-launcher.py without command line?](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial%3A-FAQ/_edit#i-dont-want-the-exe-how-do-i-trigger-comgui-launcherpy-without-command-line)
 	- [I tried running it but, it said it couldn't find "ImageMagick"?](#i-tried-running-it-but-it-said-it-couldnt-find-imagemagick)
 
 ## What is Comic Compiler?
@@ -32,6 +33,17 @@ To get past Windows Defender...
 | - | - | 
 | ![More Info](https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/windows-defender-protected.png) | ![Run Anyway](https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/windows-defender-run-anyway.png) |            
 
-If you still feel uncomfortable and don't want to use ComGUI.exe, you can still install the [Command Line Version](https://github.com/bajuwa/ComicCompiler/wiki/Installation#command-line) which comes with `comgui-launcher.py` that opens the exact same GUI.       
+If you still feel uncomfortable and don't want to use ComGUI.exe, you can still install the [Command Line Version](https://github.com/bajuwa/ComicCompiler/wiki/Installation#command-line) which comes with `comgui-launcher.py` that opens the exact same GUI.  You can also create a shortcut from the `comgui-launcher.py` if you want to avoid using command line, just see our next FAQ question below.
+
+#### How do I trigger comgui-launcher.py without command line?
+Once you've followed the [Python Command Line Installation Instructions](https://github.com/bajuwa/ComicCompiler/wiki/Installation#command-line) you will have access to a script called `comgui-launcher.py` that you can trigger in order to get access to the ComGUI that's available via `comgui.exe`.  If you don't like opening command line just to get to ComGUI, you can create a windows shortcut instead:
+
+0. Open the command terminal and run `where comgui-launcher.py`.  This should print out a location path on your computer that ends in 'comgui-launcher.py', copy this path for the next step!      
+**Example:** `C:\Users\yourname\AppData\Local\Programs\Python\Python37-32\Scripts\comgui-launcher.py`      
+0. Right-click on desktop and select `New > Shortcut`      
+0. When it asks you for the location to your file, paste the one you copied in the first step
+0. When it asks you to name the shortcut, call it `ComGUI`
+0. Done! Now just pin the shortcut where ever you want and open it whenever you need~
+        
 #### I tried running it but, it said it couldn't find "ImageMagick"?
 This program relies on another program called ImageMagick in order to properly read and manipulate image files.  Make sure you've followed the [installation instructions](https://github.com/bajuwa/ComicCompiler/wiki/Installation) as they show you how to install ImageMagick. Also make sure to close and reopen ComGUI.exe or your terminal after installation in order pick up on the PATH variables that ImageMagick creates.
