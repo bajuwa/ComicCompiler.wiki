@@ -1,14 +1,14 @@
 ### To perform a release...
 
-0. Merge all code to the relevant version branch    
-0. Run all tests to confirm it still works (currently a manual process)    
-    1. Consider adding new tests if major features were added    
+0. Merge all code to the relevant version branch       
 0. Update all code locations where version numbers occur    
-    1. setup.py (for pypi)
+    1. setup.py    
+    1. comgui.py (in the header)
 0. Generate new comgui.exe file    
     1. Requires auto-py-to-exe : https://pypi.org/project/auto-py-to-exe/    
-    1. In terminal from ComicCompiler directory, run: `pyinstaller -y -F -w --icon=pow_icon.ico --hidden-import pkg_resources.py2_warn --add-data "comiccompiler";"comiccompiler/" -n comgui.exe "comgui-launcher.py"`    
+    1. In terminal from ComicCompiler directory, run: `pyinstaller comgui.exe.spec`    
     1. Test that the output `dist/comgui.exe` can run and then move it to the base repo directory, overriding the old one
+0. Push changes and wait for merge request's pipeline/tests to pass    
 0. Merge to master    
 0. Tag master as the new version    
 0. Recompile and push the PyPI dist    
