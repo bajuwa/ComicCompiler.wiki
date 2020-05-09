@@ -4,6 +4,7 @@ Once you've installed Comicom, head over to our [Tutorial Page](https://github.c
 
 ### ComGUI.exe
 1. Install [ImageMagick (Version 7)](https://imagemagick.org/script/download.php).  It's a simple installation, just click 'next' through and accept all defaults.
+    1. The installers are grouped by your operating system, so if you are on Windows make sure to download the exe from [this section](https://imagemagick.org/script/download.php#windows)
 1. Download [comgui.exe](https://github.com/bajuwa/ComicCompiler/blob/master/comgui.exe), put it in anywhere you want (but probably not `Downloads` because you might accidentally delete it)   
     1. <img src="https://github.com/bajuwa/ComicCompiler/blob/master/demos/screenshots/download-button.PNG" width=600>    
     1. For ease of use, you can also right-click the exe you've downloaded and select either `Pin to Start`, `Pin to Taskbar`, or `Send to > Desktop (create shortcut)`   
