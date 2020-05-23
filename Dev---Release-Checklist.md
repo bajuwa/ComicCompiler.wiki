@@ -1,9 +1,7 @@
 ### To perform a release...
 
 0. Merge all code to the relevant version branch       
-0. Update all code locations where version numbers occur    
-    1. setup.py    
-    1. comgui.py (in the header)
+0. Update `version.py` with the new version number(s)
 0. Generate new comgui.exe file    
     1. Requires auto-py-to-exe : https://pypi.org/project/auto-py-to-exe/    
     1. In terminal from ComicCompiler directory, run: `pyinstaller comgui.exe.spec`    
