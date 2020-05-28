@@ -85,3 +85,17 @@ If you've already got the images you want to use then you've got two options:
 2. Put the files directly in to your CC Suite folders while following this pattern: `working_directory -> folder_name -> ch###`.  From our previous config file example, that would look something like this: `C:/CCSuite/Testing/ch001/`
       1. When you run the command `cc-suite.py tst 1` the program will first look at this location for the images. If it finds them then it will automatically skip downloading or finding other local images and skip to the next step.
       1. When you use the first method via `local_input` then CC Suite will automatically move those files to this location.
+
+## Ad Removal
+CC Suite performs a very basic form of ad removal. You take images of ads you don't want included in your chapters and place them in a specific directory. Then you add that directory to your config file under `ads_folder`.  For ads that occur in multiple series/sources you can set your default config to something like `ads_folder=C:/CCSuite/ads/` or you can add series specific configurations like `ads_folder=C:/CCSuite/Testing/ads`.  When CC Suite runs it will compare the first and last few images to see if they match any files included in your `ads_folder` and automatically delete them from your input image list.
+
+## Waifu2x
+[Waifu2x](https://en.wikipedia.org/wiki/Waifu2x) is a popular image denoising program that works well on cartoon style images.  Applying 'waifu2x' to your images will help combat the jpg noise that will likely be present in images your get online.  To have CC Suite apply Waifu2x to your images you need to:
+1. Create a free account at [DeepAi](https://deepai.org/) (simply logging in via Google, Twitter, Github, or LinkedIn works too and is easier)
+1. Go to your [dashboard](https://deepai.org/dashboard/profile) and copy the API key that appears near the top of your dashboard.
+      1. Your api key will look something like this `e9d1ddc2-399b-491d-a30e-f98994d5b397` (but don't use that one, it's just a demo id)
+1. In your config file, paste your api key into your `waifu_key` configuration.  Remember that if you put this in your default configurations you will trigger waifu for all series, but if you only want certain series to be waifu'd then you should put your waifu key under that specific series configuration instead.
+
+## Compilation
+Last step!  This part basically just takes your `arguments` configuration and uses it to run [Comicom](https://github.com/bajuwa/ComicCompiler/wiki) so make sure you're familiar with [Comicom CLI arguments](https://github.com/bajuwa/ComicCompiler/wiki/Tutorial:-Input-Arguments).  
+Your default configuration already comes prepopulated with some values, but if you don't like those you can always remove them or change them to your own.
