@@ -1,4 +1,4 @@
-CC Suite is a CLI python program that will help manage your unstitched comic images and perform compilation related actions on them in bulk.  This program is part of the comicom package you install via the [Comicom CLI Installation Instructions](https://github.com/bajuwa/ComicCompiler/wiki/Installation#command-line).  The basic breakdown consists of 4 parts: [downloading], [ad removal], [waifu2x], and [compilation].  All parts except compilation are optional, and whether or not they are performed (as well as *how* they are performed) is dependant on your [Config File](#config-file).
+CC Suite is a CLI python program that will help manage your unstitched comic images and perform compilation related actions on them in bulk.  This program is part of the comicom package you install via the [Comicom CLI Installation Instructions](https://github.com/bajuwa/ComicCompiler/wiki/Installation#command-line).  The basic breakdown consists of 4 parts: [downloading](#downloading), [ad removal](#ad-removal), [waifu2x](#waifu2x), and [compilation](#compilation).  All parts except compilation are optional, and whether or not they are performed (as well as *how* they are performed) is dependant on your [Config File](#config-file).
 Once you've got your config file set up you'll be able to run a command like `cc-suite.py Naruto 1-20` to get 20 chapters of waifu'd, ad-free Naruto without any extra work~
 
 ## Config File
@@ -65,3 +65,23 @@ waifu_key=
 arguments=--debug
 ```
 You can add as many sections like 'tst' as you want, and you can also run commands like `cc-suite.py other-test 1` without having explicitly set up a section called `other-test` (it will just use all the default settings). 
+
+## Downloading
+### Manga-py
+Right now only a simple downloader called [manga-py](https://github.com/manga-py/manga-py) is supported directly within CC Suite, but if you already have a downloader you like then download separately and continue to use CC Suite using [local files only](#local-files).
+If you choose to use manga-py then  you need to follow two steps:
+1. Run the command `pip install manga-py`
+1. Update the `mangapy_source` in your series configuration (not your default) with the url link to the **main chapter list of the series** (not the individual chapter). For example, if you wanted to get the series Evil King's Wicked Consort in chinese from ac.qq, you would use:
+`mangapy_source=https://ac.qq.com/Comic/comicInfo/id/642694`
+
+**Warnings:** 
+1. Downloaders like manga-py do not download based off of the chapter numbers you are familiar with. They use the index listings of chapters to determine the chapter number. For example if the series list has: "Prologue, Chapter 1, Chapter 2" then asking for `cc-suite.py EvilKing 1` will actually get you the *first* chapter which is the prologue
+1. Manga-py is finicky as shit. Sometimes it will just decide to not download your chapter(s) and you'll have to try again later. It will eventually work, but honestly if it doesn't work the first time then it will probably be faster to download some other way.
+
+### Local Files
+If you've already got the images you want to use then you've got two options:
+1. Always put the files for a single chapter in one directory (perhaps you've extracted a zip file directly to your downloads folder) and then put that directory in the `local_input` configuration. This configuration uses wildcards to identify the individual files to use, so don't forget to add something like `*.jpg*` to capture just the jpg files or `*.*` to capture all files in that directory.
+`local_input=C:/Users/bajuwa/Downloads/*.jpg`
+2. Put the files directly in to your CC Suite folders while following this pattern: `working_directory -> folder_name -> ch###`.  From our previous config file example, that would look something like this: `C:/CCSuite/Testing/ch001/`
+      1. When you run the command `cc-suite.py tst 1` the program will first look at this location for the images. If it finds them then it will automatically skip downloading or finding other local images and skip to the next step.
+      1. When you use the first method via `local_input` then CC Suite will automatically move those files to this location.
