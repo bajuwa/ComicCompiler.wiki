@@ -20,6 +20,7 @@ Once you've installed Comicom, head over to our [Tutorial Page](https://github.c
 1. In a command line terminal, run `pip install comicom`    
 1. When you want to compile images just run the following command from your terminal `comicom.py [your args here]`      
      1. You can also still get access to the GUI by triggering `comgui-launcher.py`, it also accepts the same parameters as `comicom.py` if you'd like to open it with prepopulated data.
+     1. As of version 1.3.0 you can also use [CC Suite](https://github.com/bajuwa/ComicCompiler/wiki/CC-Suite) (short for Comic Compiler Suite) via `cc-suite.py`. This script requires a bit more setup than using `comicom.py` out of the box, but once set up you'll be able to download, remove simple ads, waifu, and compile a large batch of chapters with just a single (and simple!) command such as `cc-suite.py Naruto 1-20` 
 
 ### Updating to New Versions
 If a new version came out since you originally installed Comicom, then don't worry, it's super easy to upgrade!
