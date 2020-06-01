@@ -91,7 +91,7 @@ CC Suite performs a very basic form of ad removal. You take images of ads you do
 
 ## Waifu2x
 [Waifu2x](https://en.wikipedia.org/wiki/Waifu2x) is a popular image denoising program that works well on cartoon style images.  Applying 'waifu2x' to your images will help combat the jpg noise that will likely be present in images your get online.  
-CC Suite uses an online API to waifu your images, which means you don't have to download or install waifu yourself (but also means you need internet).  The API is also somewhat limited and will only run using 2x magnification (up to a max width of 1600px) and level 2 denoising. 
+CC Suite uses an online API to waifu your images, which means you don't have to download or install waifu yourself (but also means you need internet).  The API is also somewhat limited and will only run using 2x magnification (up to a max width of 1600px) and level 2 denoising.  Lastly, while this API is initially free for your first 10,000 images, **you will have to pay 50 cents per 1000 after your free trial is over**. This is an option for people who are otherwise limited in their ability to install other local waifu installations, but should not be relied on for long term use.
 To have CC Suite apply Waifu2x to your images you need to:
 1. Create a free account at [DeepAi](https://deepai.org/) (simply logging in via Google, Twitter, Github, or LinkedIn works too and is easier)
 1. Go to your [dashboard](https://deepai.org/dashboard/profile) and copy the API key that appears near the top of your dashboard.
